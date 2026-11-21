@@ -114,7 +114,6 @@ A simple Streamlit app (`app.py`) in Arabic and English
 
 - Upload a photo of one date and get its type with the confidence
 - Shows the detected date mask
-- If the confidence is below 60% it shows "Not sure" with the two closest types
 - **Correct / Wrong buttons:** if the prediction is wrong you choose the right type and the model retrains itself on the original data plus all the corrections
 - Feedback is saved in `feedback.csv` and the app shows how many answers it learned from
 

@@ -19,7 +19,6 @@ from features import extract_features, resize_img, get_mask
 MODEL_FILE = 'date_model.pkl'
 DATA_FILE = 'date_features.csv'     # training data from the notebook
 FEEDBACK_FILE = 'feedback.csv'      # what the users taught the model
-MIN_CONF = 0.6                      # below this the model is not sure
 
 ARABIC = {'Ajwa': 'عجوة', 'Galaxy': 'جالكسي', 'Medjool': 'مجدول', 'Meneifi': 'منيفي',
           'Nabtat Ali': 'نبتة علي', 'Rutab': 'رطب', 'Shaishe': 'شيشي', 'Sokari': 'سكري',
@@ -43,8 +42,6 @@ h1 { color: #6B4226; text-align: center; font-weight: 700; }
 .card .ar { font-size: 36px; font-weight: 700; color: #6B4226; }
 .card .en { font-size: 20px; color: #9A7B5F; }
 .card .conf { font-size: 16px; color: #3E8E5E; margin-top: 8px; }
-.card.unsure { background: #FFF6E5; border: 1px solid #F0D9A8; }
-.card .hint { color: #B07D2B; margin: 10px 0 4px 0; }
 .small { text-align: center; color: #B39A82; font-size: 13px; margin-top: 30px; }
 .stButton button { width: 100%; border-radius: 12px; font-weight: 600; }
 </style>
@@ -119,26 +116,12 @@ if file is not None:
         probs = saved['model'].predict_proba(x)[0]
         pred = saved['encoder'].inverse_transform([probs.argmax()])[0]
 
-        if probs.max() >= MIN_CONF:
-            html(f"""
-            <div class="card">
-                <div class="ar">{ARABIC.get(pred, pred)}</div>
-                <div class="en">{pred}</div>
-                <div class="conf">نسبة الثقة | Confidence: {probs.max() * 100:.1f}%</div>
-            </div>""")
-        else:
-            # low confidence: show the closest two types
-            top2 = probs.argsort()[::-1][:2]
-            names = saved['encoder'].inverse_transform(top2)
-            options = ''.join(f'<div class="en">{ARABIC.get(n, n)} - {n} ({probs[i] * 100:.0f}%)</div>'
-                              for n, i in zip(names, top2))
-            html(f"""
-            <div class="card unsure">
-                <div class="ar">🤔 مو متأكد</div>
-                <div class="en">Not sure</div>
-                <div class="hint">يمكن تكون | It could be:</div>
-                {options}
-            </div>""")
+        html(f"""
+        <div class="card">
+            <div class="ar">{ARABIC.get(pred, pred)}</div>
+            <div class="en">{pred}</div>
+            <div class="conf">نسبة الثقة | Confidence: {probs.max() * 100:.1f}%</div>
+        </div>""")
 
         # feedback (one answer per image)
         key = file.name + str(file.size)

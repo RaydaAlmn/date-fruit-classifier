@@ -1,0 +1,5 @@
+__pycache__/
+feedback.csv
+dataset/
+.ipynb_checkpoints/
+.DS_Store

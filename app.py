@@ -1,6 +1,8 @@
 # CS 435 - Machine Learning Project
 # Date Fruit Classification - web app
 # Rayda Almanie - 441203198
+# Danah Alsudais - 441203626
+# Hala Alanazi - 442201241
 #
 # run with: streamlit run app.py
 
@@ -50,20 +52,22 @@ h1 { color: #6B4226; text-align: center; font-weight: 700; }
 
 @st.cache_resource
 def load_model():
+    """load the saved model with its imputer, scaler and label encoder"""
     return joblib.load(MODEL_FILE)
 
 
 def html(s):
-    # remove the indentation, otherwise markdown shows it as code
+    """show html in the page without the indentation, otherwise markdown shows it as code"""
     st.markdown(''.join(line.strip() for line in s.splitlines()), unsafe_allow_html=True)
 
 
 def name(label):
+    """show the type name in arabic and english"""
     return f'{ARABIC.get(label, label)} - {label}'
 
 
 def retrain(saved):
-    # train the same model again on the original data + the feedback
+    """train the model again on the original data plus all the feedback and save it"""
     data = pd.read_csv(DATA_FILE)
     fb = pd.read_csv(FEEDBACK_FILE)
     cols = saved['features']
@@ -82,6 +86,7 @@ def retrain(saved):
 
 
 def save_feedback(f, label, predicted, saved):
+    """save the user answer in feedback.csv, then retrain the model if the training data is there"""
     row = pd.DataFrame([f])
     row['label'] = label
     row['predicted'] = predicted

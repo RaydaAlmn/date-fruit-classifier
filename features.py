@@ -1,6 +1,8 @@
 # CS 435 - Machine Learning Project
 # Date Fruit Classification
 # Rayda Almanie - 441203198
+# Danah Alsudais - 441203626
+# Hala Alanazi - 442201241
 #
 # feature extraction from date images (used in the notebook and in app.py)
 
@@ -12,12 +14,15 @@ IMG_SIZE = 512
 
 
 def resize_img(img):
+    """resize the image so the longest side is 512, this puts all images on the same scale"""
     h, w = img.shape[:2]
     scale = IMG_SIZE / max(h, w)
     return cv2.resize(img, (int(w * scale), int(h * scale)))
 
 
 def get_mask(img):
+    """separate the date from the background using otsu threshold
+    returns the mask and the contour of the date, or None if no date was found"""
     # separate the date from the background using otsu threshold
     gray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
     gray = cv2.GaussianBlur(gray, (5, 5), 0)
@@ -43,6 +48,8 @@ def get_mask(img):
 
 
 def extract_features(img):
+    """take one image (BGR) and return a dict with our 28 features
+    11 shape, 12 color and 5 texture features, returns None if the date was not found"""
     img = resize_img(img)
     mask, cnt = get_mask(img)
     if cnt is None or len(cnt) < 5 or cv2.contourArea(cnt) < 500:

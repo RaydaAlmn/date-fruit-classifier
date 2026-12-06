@@ -6,7 +6,11 @@ We extract our own features from the images (shape, color and texture), compare 
 
 **Course:** CS 435 Machine Learning
 
-**Team:** Rayda Almanie (441203198)
+**Team:**
+
+- Rayda Almanie (441203198)
+- Danah Alsudais (441203626)
+- Hala Alanazi (442201241)
 
 ## Dataset
 
